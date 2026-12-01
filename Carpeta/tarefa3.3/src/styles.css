@@ -1,0 +1,151 @@
+:root {
+  --fondo: #e9edf4;
+  --papel: #ffffff;
+  --texto: #1a1a1a;
+  --texto-suave: #444b57;
+  --principal: #1f3a5f;
+  --principal-hover: #152a47;
+  --borde: #7a8494;
+  --aviso: #8a1c1c;
+  --foco: #0b57d0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+.app {
+  max-width: 420px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--papel);
+  border-left: 1px solid var(--borde);
+  border-right: 1px solid var(--borde);
+}
+
+.cabecera {
+  background: var(--principal);
+  color: #ffffff;
+  padding: 18px 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+  text-align: center;
+}
+
+h2 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  color: var(--principal);
+}
+
+.seccion {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--borde);
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+input:not([type]) {
+  display: block;
+  width: 100%;
+  margin: 4px 0 10px;
+  padding: 9px;
+  font-size: 15px;
+  color: var(--texto);
+  background: var(--papel);
+  border: 2px solid var(--borde);
+  border-radius: 4px;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+  vertical-align: middle;
+  accent-color: var(--principal);
+}
+
+button {
+  padding: 9px 12px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #ffffff;
+  background: var(--principal);
+  border: 2px solid var(--principal);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--principal-hover);
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.elemento {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid #c3c9d4;
+}
+
+.elemento label {
+  margin: 0;
+  font-size: 15px;
+}
+
+.elemento button {
+  color: var(--aviso);
+  background: var(--papel);
+  border-color: var(--aviso);
+  white-space: nowrap;
+}
+
+.elemento button:hover {
+  color: #ffffff;
+  background: var(--aviso);
+}
+
+.resumo {
+  padding: 14px 12px;
+  font-size: 14px;
+  font-weight: bold;
+  background: #dfe6f1;
+  color: var(--texto);
+}
+
+.vacia {
+  margin-top: 10px;
+  padding: 18px;
+  text-align: center;
+  color: var(--texto);
+  background: #f3f5f9;
+  border: 2px dashed var(--borde);
+  border-radius: 8px;
+}
