@@ -4,9 +4,11 @@ import './bootstrap.min.css';
 
 function Header() {
   return (
-    <header className="cabecera">
-      <h1>As miñas tarefas</h1>
-    </header>
+    <nav className="navbar lg:navbar-expand py-3" style={{ backgroundColor: "#1f3a5f" }}>
+      <div className="container-fluid justify-content-center">
+        <a className="navbar-brand me-0 text-white" href="#">AS MIÑAS TAREFAS</a>
+      </div>
+  </nav>
   )
 }
 
@@ -25,9 +27,6 @@ function Formulario({ onAnhadir }) {
     <div className="bg-white">
       <h2>Novas tarefas</h2>
       <div className="form-field">
-        <label className="form">
-          Texto da tarefa:
-        </label>
         <input
           type="text"
           className="form-control bg-white"
@@ -44,22 +43,20 @@ function Formulario({ onAnhadir }) {
   )
 }
 
-
-
 function FiltroTarefas({ filtro, onCambiarFiltro }) {
   return (
     <div className="seccion">
       <h2>Filtrar</h2>
       <label>
-        <input type="radio" checked={filtro === "todas"} onChange={() => onCambiarFiltro("todas")} />
+        <input type="radio" className="radio" checked={filtro === "todas"} onChange={() => onCambiarFiltro("todas")} />
         Todas
       </label>
       <label>
-        <input type="radio" checked={filtro === "pendentes"} onChange={() => onCambiarFiltro("pendentes")} />
+        <input type="radio" className="radio" checked={filtro === "pendentes"} onChange={() => onCambiarFiltro("pendentes")} />
         Pendentes
       </label>
       <label>
-        <input type="radio" checked={filtro === "completadas"} onChange={() => onCambiarFiltro("completadas")} />
+        <input type="radio" className="radio" checked={filtro === "completadas"} onChange={() => onCambiarFiltro("completadas")} />
         Completadas
       </label>
     </div>
@@ -68,20 +65,20 @@ function FiltroTarefas({ filtro, onCambiarFiltro }) {
 
 function ElementoTarefa({ tarefa, onCompletar, onEliminar }) {
   return (
-    <li className="elemento">
+    <div className="elemento">
       <label className={tarefa.completada ? "completada" : ""}>
         <input type="checkbox"  id="check" class="check" checked aria-label="..." checked={tarefa.completada} onChange={() => onCompletar(tarefa.id)} />
         {tarefa.texto}
         {tarefa.completada ? " (Completada)" : " (Pendente)"}
       </label>
-      <button onClick={() => onEliminar(tarefa.id)}>Eliminar tarefa</button>
-    </li>
+      <button className="btn" onClick={() => onEliminar(tarefa.id)}>Eliminar tarefa</button>
+    </div>
   )
 }
 
 function ListaTarefas({ tarefas, onCompletar, onEliminar }) {
   return (
-    <ul className="lista">
+    <div className="lista">
       {tarefas.map((tarefa) => (
         <ElementoTarefa
           key={tarefa.id}
@@ -90,7 +87,7 @@ function ListaTarefas({ tarefas, onCompletar, onEliminar }) {
           onEliminar={onEliminar}
         />
       ))}
-    </ul>
+    </div>
   )
 }
 
