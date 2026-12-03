@@ -1,5 +1,6 @@
 import { useState } from "react"
-import "./styles.css"
+import './styles.css'
+import './bootstrap.min.css';
 
 function Header() {
   return (
@@ -21,16 +22,29 @@ function Formulario({ onAnhadir }) {
   }
 
   return (
-    <div className="seccion">
+    <div className="bg-white">
       <h2>Novas tarefas</h2>
-      <label>
-        Texto da tarefa:
-        <input value={texto} onChange={(e) => setTexto(e.target.value)} />
-      </label>
-      <button onClick={handleClick}>Engadir tarefa</button>
+      <div className="form-field">
+        <label className="form">
+          Texto da tarefa:
+        </label>
+        <input
+          type="text"
+          className="form-control bg-white"
+          placeholder="Escribe aquí unha nova tarefa..."
+          value={texto}
+          onChange={(e) => setTexto(e.target.value)}
+        />
+        <p></p>
+      </div>
+      <button className="btn btn-primary" onClick={handleClick}>
+        Engadir tarefa
+      </button>
     </div>
   )
 }
+
+
 
 function FiltroTarefas({ filtro, onCambiarFiltro }) {
   return (
@@ -56,7 +70,7 @@ function ElementoTarefa({ tarefa, onCompletar, onEliminar }) {
   return (
     <li className="elemento">
       <label className={tarefa.completada ? "completada" : ""}>
-        <input type="checkbox" checked={tarefa.completada} onChange={() => onCompletar(tarefa.id)} />
+        <input type="checkbox"  id="check" class="check" checked aria-label="..." checked={tarefa.completada} onChange={() => onCompletar(tarefa.id)} />
         {tarefa.texto}
         {tarefa.completada ? " (Completada)" : " (Pendente)"}
       </label>

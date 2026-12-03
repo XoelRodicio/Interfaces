@@ -1,5 +1,3 @@
-// Versión estática: solo JSX, map y key (contenido de la unidad)
-
 import { useState } from "react";
 
 

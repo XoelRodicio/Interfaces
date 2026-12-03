@@ -55,26 +55,34 @@ export default function Xogo() {
     setXTurno(movemento % 2 === 0)
   }
 
-  const movementos = historial.map((paso, index) => {
-    let localizacion = ""
-    if (paso.posicion !== null) {
-      const columna = (paso.posicion % 3) + 1
-      const fila = Math.floor(paso.posicion / 3) + 1
-      localizacion = " (" + columna + ", " + fila + ")"
-    }
+  const coordenadas = [
+  "(1, 1)", "(2, 1)", "(3, 1)",
+  "(1, 2)", "(2, 2)", "(3, 2)",
+  "(1, 3)", "(2, 3)", "(3, 3)"
+]
 
-    return (
-      <li key={index}>
-        {index === movementoActual ? (
-          <div>Estás en el movimiento {index + localizacion}</div>
-        ) : (
-          <button onClick={() => saltarA(index)}>
-            {index === 0 ? "Ir al inicio del juego" : "Ir al movimiento " + index + localizacion}
-          </button>
-        )}
-      </li>
-    )
-  })
+const movementos = historial.map((paso, index) => {
+  let localizacion = ""
+  if (paso.posicion !== null) {
+    localizacion = " " + coordenadas[paso.posicion]
+  }
+
+  let textoBoton = "Ir al movimiento " + index + localizacion
+  if (index === 0) {
+    textoBoton = "Ir al inicio del juego"
+  }
+
+  return (
+    <li key={index}>
+      {index === movementoActual ? (
+        <div>Estás en el movimiento {index + localizacion}</div>
+      ) : (
+        <button onClick={() => saltarA(index)}>{textoBoton}</button>
+      )}
+    </li>
+  )
+})
+
 
   return (
     <div className="game">
