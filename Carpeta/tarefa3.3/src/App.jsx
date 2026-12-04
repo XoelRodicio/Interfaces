@@ -1,14 +1,14 @@
 import { useState } from "react"
-import './styles.css'
 import './bootstrap.min.css';
+import "bootstrap-icons/font/bootstrap-icons.css";
 
 function Header() {
   return (
-    <nav className="navbar lg:navbar-expand py-3" style={{ backgroundColor: "#1f3a5f" }}>
+    <nav className="navbar" style={{ backgroundColor: "#1f3a5f"  }}>
       <div className="container-fluid justify-content-center">
-        <a className="navbar-brand me-0 text-white" href="#">AS MIÑAS TAREFAS</a>
+        <span className="navbar-brand" style={{ color: "#ffffff"}}>AS MIÑAS TAREFAS</span>
       </div>
-  </nav>
+    </nav>
   )
 }
 
@@ -24,19 +24,22 @@ function Formulario({ onAnhadir }) {
   }
 
   return (
-    <div className="bg-white">
-      <h2>Novas tarefas</h2>
-      <div className="form-field">
+    <div className="bg-white text-center mb-3">
+      <h2 className="h5 fw-bold text-dark">Novas tarefas</h2>
+      <div className="mb-3">
         <input
           type="text"
-          className="form-control bg-white"
+          className="form-control"
           placeholder="Escribe aquí unha nova tarefa..."
           value={texto}
           onChange={(e) => setTexto(e.target.value)}
         />
-        <p></p>
       </div>
-      <button className="btn btn-primary" onClick={handleClick}>
+      <button
+        className="btn"
+        style={{ backgroundColor: "#1f3a5f", color: "#ffffff" }}
+        onClick={handleClick}
+      >
         Engadir tarefa
       </button>
     </div>
@@ -45,45 +48,72 @@ function Formulario({ onAnhadir }) {
 
 function FiltroTarefas({ filtro, onCambiarFiltro }) {
   return (
-    <div className="seccion">
-      <h2>Filtrar</h2>
-      <label>
-        <input type="radio" className="radio" checked={filtro === "todas"} onChange={() => onCambiarFiltro("todas")} />
-        Todas
-      </label>
-      <label>
-        <input type="radio" className="radio" checked={filtro === "pendentes"} onChange={() => onCambiarFiltro("pendentes")} />
-        Pendentes
-      </label>
-      <label>
-        <input type="radio" className="radio" checked={filtro === "completadas"} onChange={() => onCambiarFiltro("completadas")} />
-        Completadas
-      </label>
+    <div className="text-center">
+      <h2 className="h5">Filtrar</h2>
+      <div className="d-inline-flex align-items-start gap-2">
+        <label className="form-check d-flex align-items-center gap-2">
+          <input
+            type="radio"
+            className="form-check"
+            checked={filtro === "todas"}
+            onChange={() => onCambiarFiltro("todas")}
+          />
+          Todas
+        </label>
+        <label className="form-check d-flex align-items-center gap-2">
+          <input
+            type="radio"
+            className="form-check"
+            checked={filtro === "pendentes"}
+            onChange={() => onCambiarFiltro("pendentes")}
+          />
+          Pendentes
+        </label>
+        <label className="form-check d-flex align-items-center gap-2">
+          <input
+            type="radio"
+            className="form-check"
+            checked={filtro === "completadas"}
+            onChange={() => onCambiarFiltro("completadas")}
+          />
+          Completadas
+        </label>
+      </div>
     </div>
   )
 }
 
-function ElementoTarefa({ tarefa, onCompletar, onEliminar }) {
+function ElementoTarefa({ tarefa, onCompletar, onEliminar, onEditar }) {
   return (
-    <div className="elemento">
-      <label className={tarefa.completada ? "completada" : ""}>
-        <input type="checkbox"  id="check" class="check" checked aria-label="..." checked={tarefa.completada} onChange={() => onCompletar(tarefa.id)} />
-        {tarefa.texto}
-        {tarefa.completada ? " (Completada)" : " (Pendente)"}
+    <div className="d-flex justify-content-between align-items-center py-3 border-bottom gap-2">
+      <label className="form-check d-flex align-items-center gap-2 text-start text-dark mb-0">
+        <input type="checkbox" className="form-check" checked={tarefa.completada} onChange={() => onCompletar(tarefa.id)}/>
+        <span>
+          {tarefa.texto}
+          {tarefa.completada ? " (Completada)" : " (Pendente)"}
+        </span>
       </label>
-      <button className="btn" onClick={() => onEliminar(tarefa.id)}>Eliminar tarefa</button>
+      <div className="d-inline-flex gap-2">
+        <button className="btn" onClick={() => onEditar(tarefa.id)}>
+          <i className="bi bi-pencil"></i>
+        </button>
+        <button className="btn" style={{ backgroundColor: "#fd7979"}} onClick={() => onEliminar(tarefa.id)}>
+          <i className="bi bi-trash"></i>
+        </button>
+      </div>
     </div>
   )
 }
 
-function ListaTarefas({ tarefas, onCompletar, onEliminar }) {
+function ListaTarefas({ tarefas, onCompletar, onEliminar, onEditar }) {
   return (
-    <div className="lista">
+    <div>
       {tarefas.map((tarefa) => (
         <ElementoTarefa
           key={tarefa.id}
           tarefa={tarefa}
           onCompletar={onCompletar}
+          onEditar={onEditar}
           onEliminar={onEliminar}
         />
       ))}
@@ -93,9 +123,27 @@ function ListaTarefas({ tarefas, onCompletar, onEliminar }) {
 
 function ResumenTarefas({ total, pendentes, completadas }) {
   return (
-    <div className="resumen">
+    <div className="text-center">
       Resumo: Total: {total} | Pendentes: {pendentes} | Completadas: {completadas}
     </div>
+  )
+}
+
+function Footer() {
+  return (
+    <nav className="navbar justify-content-center">
+      <div className="d-inline-flex align-items-center gap-12">
+        <label className="d-flex align-items-center">
+          <i className="bi bi-arrow-left"></i>
+        </label>
+        <label className="d-flex align-items-center">
+          <i className="bi bi-house"></i>
+        </label>
+        <label className="d-flex align-items-center">
+          <i className="bi bi-person"></i>
+        </label>
+      </div>
+    </nav>
   )
 }
 
@@ -117,11 +165,22 @@ export default function App() {
   }
 
   const completarTarefa = (id) => {
-  setTarefas(
-    tarefas.map((tarea) => {
-      return tarea.id === id ? { ...tarea, completada: !tarea.completada } : tarea;
-    })
-  )
+    setTarefas(
+      tarefas.map((tarea) => {
+        return tarea.id === id ? { ...tarea, completada: !tarea.completada } : tarea;
+      })
+    )
+  }
+
+  function editarTarefa(id) {
+    const novoTexto = prompt("Escribe el nuevo texto")
+    if (novoTexto) {
+      setTarefas(
+        tarefas.map((tarea) => {
+          return tarea.id === id ? {...tarea, texto: novoTexto} : tarea
+        })
+      )
+    }
 }
 
   function eliminarTarefa(id) {
@@ -152,27 +211,33 @@ export default function App() {
     })
   }
 
-
   let mensaje = null
   if (tarefasVisibles.length === 0) {
-    mensaje = <div className="vacia">Non hai tarefas {filtro === "todas" ? "" : filtro}</div>
+    mensaje = <div className="text-center py-3">Non hai tarefas {filtro === "todas" ? "" : filtro}</div>
   }
 
   return (
-    <div className="app">
+    <div className="container-fluid p-0 border bg-white text-dark my-3" style={{ maxWidth: "400px"}}>
       <Header />
-      <Formulario onAnhadir={engadirTarefa} />
-      <FiltroTarefas filtro={filtro} onCambiarFiltro={setFiltro} />
-      <div className="seccion">
-        <h2>Lista de tarefas</h2>
+      <div className="p-3 border-bottom">
+        <Formulario onAnhadir={engadirTarefa} />
+        <div className="border my-3"></div>
+        <FiltroTarefas filtro={filtro} onCambiarFiltro={setFiltro} />
+      </div>
+      <div className="px-3 pt-3">
+        <h2 className="h6 text-center fw-bold text-dark pb-2 border-bottom mb-0">Lista de tarefas</h2>
         <ListaTarefas
           tarefas={tarefasVisibles}
           onCompletar={completarTarefa}
+          onEditar={editarTarefa}
           onEliminar={eliminarTarefa}
         />
         {mensaje}
       </div>
+      <div className="my-3"></div>
       <ResumenTarefas total={total} pendentes={pendentes} completadas={completadas} />
+      <div className="border my-3"></div>
+      <Footer />
     </div>
   )
 }
