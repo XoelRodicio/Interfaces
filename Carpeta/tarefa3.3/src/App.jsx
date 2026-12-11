@@ -83,14 +83,14 @@ function FiltroTarefas({ filtro, onCambiarFiltro }) {
   )
 }
 
-function ElementoTarefa({ tarefa, onCompletar, onEliminar, onEditar }) {
+function ElementoTarefa({ tarefa, onCompletar, onEliminar, onEditar, botonEditar, id, editarTexto }) {
+
   return (
     <div className="d-flex justify-content-between align-items-center py-3 border-bottom gap-2">
       <label className="form-check d-flex align-items-center gap-2 text-start text-dark mb-0">
         <input type="checkbox" className="form-check" checked={tarefa.completada} onChange={() => onCompletar(tarefa.id)}/>
         <span>
-          {tarefa.texto}
-          {tarefa.completada ? " (Completada)" : " (Pendente)"}
+          {id == tarefa.id ? <input type="text" className="form-control" value={tarefa.texto} onChange={(e) => {editarTexto(tarefa.id, e.target.value)}}/> : tarefa.texto}
         </span>
       </label>
       <div className="d-inline-flex gap-2">
@@ -105,7 +105,7 @@ function ElementoTarefa({ tarefa, onCompletar, onEliminar, onEditar }) {
   )
 }
 
-function ListaTarefas({ tarefas, onCompletar, onEliminar, onEditar }) {
+function ListaTarefas({ tarefas, onCompletar, onEliminar, onEditar, id, editarTexto }) {
   return (
     <div>
       {tarefas.map((tarefa) => (
@@ -115,6 +115,8 @@ function ListaTarefas({ tarefas, onCompletar, onEliminar, onEditar }) {
           onCompletar={onCompletar}
           onEditar={onEditar}
           onEliminar={onEliminar}
+          id={id}
+          editarTexto={editarTexto}
         />
       ))}
     </div>
@@ -153,6 +155,9 @@ export default function App() {
     { id: 2, texto: "Dar de comer al pez", completada: false },
     { id: 3, texto: "Comer una Didi Burguer", completada: true },
   ])
+
+  const [id, setId] = useState(-1)
+
   const [filtro, setFiltro] = useState("todas")
 
   function engadirTarefa(texto) {
@@ -172,16 +177,21 @@ export default function App() {
     )
   }
 
-  function editarTarefa(id) {
-    const novoTexto = prompt("Escribe el nuevo texto")
-    if (novoTexto) {
-      setTarefas(
-        tarefas.map((tarea) => {
-          return tarea.id === id ? {...tarea, texto: novoTexto} : tarea
-        })
-      )
+  function editarTarefa(id1) {
+    if (id != id1) {
+      setId(id1)
+    } else {
+      setId(-1)
     }
-}
+  }
+
+  function editarTexto(id, novoTexto) {
+    setTarefas(
+      tarefas.map((tarea) => 
+        tarea.id === id ? { ...tarea, texto: novoTexto } : tarea
+      )
+    )
+  }
 
   function eliminarTarefa(id) {
     setTarefas(
@@ -231,6 +241,8 @@ export default function App() {
           onCompletar={completarTarefa}
           onEditar={editarTarefa}
           onEliminar={eliminarTarefa}
+          id={id}
+          editarTexto={editarTexto}
         />
         {mensaje}
       </div>
