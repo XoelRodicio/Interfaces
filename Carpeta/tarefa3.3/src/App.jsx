@@ -83,14 +83,14 @@ function FiltroTarefas({ filtro, onCambiarFiltro }) {
   )
 }
 
-function ElementoTarefa({ tarefa, onCompletar, onEliminar, onEditar, botonEditar, id, editarTexto }) {
+function ElementoTarefa({ tarefa, onCompletar, onEliminar, onEditar, id, editarTexto }) {
 
   return (
     <div className="d-flex justify-content-between align-items-center py-3 border-bottom gap-2">
       <label className="form-check d-flex align-items-center gap-2 text-start text-dark mb-0">
         <input type="checkbox" className="form-check" checked={tarefa.completada} onChange={() => onCompletar(tarefa.id)}/>
         <span>
-          {id == tarefa.id ? <input type="text" className="form-control" value={tarefa.texto} onChange={(e) => {editarTexto(tarefa.id, e.target.value)}}/> : tarefa.texto}
+          {id == tarefa.id ? <input type="text" className="form-control" value={tarefa.texto} autoFocus onChange={(e) => {editarTexto(tarefa.id, e.target.value)}} onBlur={() => onEditar(tarefa.id)}/> : tarefa.texto}
         </span>
       </label>
       <div className="d-inline-flex gap-2">
@@ -104,6 +104,7 @@ function ElementoTarefa({ tarefa, onCompletar, onEliminar, onEditar, botonEditar
     </div>
   )
 }
+
 
 function ListaTarefas({ tarefas, onCompletar, onEliminar, onEditar, id, editarTexto }) {
   return (
